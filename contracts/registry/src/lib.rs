@@ -15,10 +15,11 @@
 //! No patient-identifying data is stored here, or anywhere else in this
 //! protocol. Services are coarse categories, never diagnoses.
 
+mod command;
 mod events;
+mod query;
 mod storage;
 mod types;
-
 #[cfg(test)]
 mod test;
 
