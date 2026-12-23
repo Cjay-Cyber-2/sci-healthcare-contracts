@@ -732,6 +732,7 @@ pub fn is_attester(env: Env, addr: Address) -> bool {
         read_capacity(&env, &provider_addr)
     }
 
+
     /// The subset of providers in a given country, paged by `start` and `limit`.
     ///
     /// Only `Active` providers are returned. `limit` is capped at
