@@ -1,4 +1,4 @@
-use crate::storage::{self, extend_instance, read_capacity, read_provider, read_service, read_verifier, read_attester};
+use crate::storage::{self, extend_instance, read_attester, read_capacity, read_provider, read_service, read_verifier};
 use crate::types::{Provider, RegistryError, ServiceItem};
 use soroban_sdk::{contractimpl, Address, Env, String, Vec};
 
