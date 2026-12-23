@@ -19,10 +19,8 @@
 mod events;
 mod storage;
 mod types;
-#[path = "command.rs"]
-mod command;
-#[path = "query.rs"]
-mod query;
+pub mod command;
+pub mod query;
 #[cfg(test)]
 mod test;
 
