@@ -705,49 +705,6 @@ impl Registry {
 
 
 
-pub fn is_attester(env: Env, addr: Address) -> bool {
-        read_attester(&env, &addr)
-    }
-
-    /// An attester's track record: attestations made and disputes upheld
-    /// against them. All zero for an address with no record. Kept after the
-    /// attester is removed.
-    pub fn attester_stats(env: Env, attester: Address) -> AttesterStats {
-        storage::read_attester_stats(&env, &attester)
-    }
-
-    /// The voucher contract allowed to record attester outcomes, if set.
-    pub fn get_voucher_contract(env: Env) -> Option<Address> {
-        storage::read_voucher_contract(&env)
-    }
-
-    /// Attesters in addition order, paged by `start` and `limit`.
-    pub fn list_attesters(env: Env, start: u32, limit: u32) -> Vec<Address> {
-        storage::list_attesters(&env, start, limit)
-    }
-
-    /// Most vouchers the clinic accepts outstanding at once; `0` is
-    /// unlimited. `voucher` reads this before funding.
-    pub fn get_capacity(env: Env, provider_addr: Address) -> u32 {
-        read_capacity(&env, &provider_addr)
-    }
-
-
-    /// The subset of providers in a given country, paged by `start` and `limit`.
-    ///
-    /// Only `Active` providers are returned. `limit` is capped at
-    /// `MAX_PROVIDERS_PAGE` so one read cannot exceed host limits. Page by
-    /// calling again with `start += returned.len()`. An empty registry or a
-    /// `start` beyond the end returns an empty list. No signature is required;
-    /// this is the on-chain discovery any app or auditor can use instead of
-    /// trusting an indexer.
-    pub fn providers_in(env: Env, country: String, start: u32, limit: u32) -> Vec<Provider> {
-        storage::list_providers_by_country(&env, &country, start, limit)
-    }
-
-    pub fn is_verifier(env: Env, addr: Address) -> bool {
-        read_verifier(&env, &addr)
-    }
 
 
 
