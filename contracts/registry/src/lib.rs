@@ -81,6 +81,136 @@ pub struct Registry;
 
 #[contractimpl]
 impl Registry {
+    #[allow(clippy::too_many_arguments)]
+    pub fn set_provider_status(
+        env: Env,
+        caller: Address,
+        provider_addr: Address,
+        status: ProviderStatus,
+        reason_code: u32,
+    ) -> Result<(), RegistryError> {
+        command::Registry::set_provider_status(env, caller, provider_addr, status, reason_code)
+    }
+
+    pub fn set_verification_evidence(
+        env: Env,
+        admin: Address,
+        provider_addr: Address,
+        evidence_hash: BytesN<32>,
+    ) -> Result<(), RegistryError> {
+        command::Registry::set_verification_evidence(env, admin, provider_addr, evidence_hash)
+    }
+
+    pub fn set_verification_expiry(
+        env: Env,
+        caller: Address,
+        provider_addr: Address,
+        expires_at: u64,
+    ) -> Result<(), RegistryError> {
+        command::Registry::set_verification_expiry(env, caller, provider_addr, expires_at)
+    }
+
+    pub fn retire(env: Env, owner: Address, reason_code: u32) -> Result<(), RegistryError> {
+        command::Registry::retire(env, owner, reason_code)
+    }
+
+    pub fn upsert_service(
+        env: Env,
+        provider_addr: Address,
+        code: u32,
+        label: String,
+        price: i128,
+    ) -> Result<(), RegistryError> {
+        command::Registry::upsert_service(env, provider_addr, code, label, price)
+    }
+
+    pub fn remove_service(
+        env: Env,
+        provider_addr: Address,
+        code: u32,
+    ) -> Result<(), RegistryError> {
+        command::Registry::remove_service(env, provider_addr, code)
+    }
+
+    pub fn schedule_service_price(
+        env: Env,
+        provider_addr: Address,
+        code: u32,
+        price: i128,
+        effective_at: u64,
+        confirm_large_change: bool,
+    ) -> Result<(), RegistryError> {
+        command::Registry::schedule_service_price(env, provider_addr, code, price, effective_at, confirm_large_change)
+    }
+
+    pub fn set_service_available(
+        env: Env,
+        provider_addr: Address,
+        code: u32,
+        available: bool,
+    ) -> Result<(), RegistryError> {
+        command::Registry::set_service_available(env, provider_addr, code, available)
+    }
+
+    pub fn set_capacity(
+        env: Env,
+        provider_addr: Address,
+        max_outstanding: u32,
+    ) -> Result<(), RegistryError> {
+        command::Registry::set_capacity(env, provider_addr, max_outstanding)
+    }
+
+    pub fn add_attester(env: Env, admin: Address, attester: Address) -> Result<(), RegistryError> {
+        command::Registry::add_attester(env, admin, attester)
+    }
+
+    pub fn remove_attester(env: Env, admin: Address, attester: Address) -> Result<(), RegistryError> {
+        command::Registry::remove_attester(env, admin, attester)
+    }
+
+    pub fn add_verifier(env: Env, admin: Address, verifier: Address) -> Result<(), RegistryError> {
+        command::Registry::add_verifier(env, admin, verifier)
+    }
+
+    pub fn remove_verifier(env: Env, admin: Address, verifier: Address) -> Result<(), RegistryError> {
+        command::Registry::remove_verifier(env, admin, verifier)
+    }
+
+    pub fn set_voucher_contract(env: Env, admin: Address, voucher: Address) -> Result<(), RegistryError> {
+        command::Registry::set_voucher_contract(env, admin, voucher)
+    }
+
+    pub fn get_voucher_contract(env: Env) -> Option<Address> {
+        query::Registry::get_voucher_contract(env)
+    }
+
+    pub fn attester_stats(env: Env, attester: Address) -> AttesterStats {
+        query::Registry::attester_stats(env, attester)
+    }
+
+    pub fn get_service(
+        env: Env,
+        provider_addr: Address,
+        code: u32,
+    ) -> Result<ServiceItem, RegistryError> {
+        query::Registry::get_service(env, provider_addr, code)
+    }
+
+    pub fn get_capacity(env: Env, provider_addr: Address) -> u32 {
+        query::Registry::get_capacity(env, provider_addr)
+    }
+
+    pub fn is_attester(env: Env, addr: Address) -> bool {
+        query::Registry::is_attester(env, addr)
+    }
+
+    pub fn providers_in(env: Env, country: String, start: u32, limit: u32) -> Vec<Provider> {
+        query::Registry::providers_in(env, country, start, limit)
+    }
+
+    pub fn is_verifier(env: Env, addr: Address) -> bool {
+        query::Registry::is_verifier(env, addr)
+    }
     /// Sets the administrator. Callable exactly once.
     pub fn initialize(env: Env, admin: Address) -> Result<(), RegistryError> {
         if has_admin(&env) {
