@@ -789,14 +789,6 @@ pub fn is_attester(env: Env, addr: Address) -> bool {
         Ok(())
     }
 
-    /// Crate version this contract was built from, e.g. `"0.2.0"`.
-    ///
-    /// Lets integrators and the indexer tell deployments apart without
-    /// comparing wasm hashes.
-    pub fn version(env: Env) -> String {
-        String::from_str(&env, env!("CARGO_PKG_VERSION"))
-    }
-
     // ----- internal -----
     fn check_category(env: &Env, code: u32) -> Result<(), RegistryError> {
         let gate: bool = env
