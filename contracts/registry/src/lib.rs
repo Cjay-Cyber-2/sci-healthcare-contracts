@@ -211,6 +211,7 @@ impl Registry {
     pub fn is_verifier(env: Env, addr: Address) -> bool {
         query::Registry::is_verifier(env, addr)
     }
+
     /// Sets the administrator. Callable exactly once.
     pub fn initialize(env: Env, admin: Address) -> Result<(), RegistryError> {
         if has_admin(&env) {
