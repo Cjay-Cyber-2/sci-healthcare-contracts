@@ -2,7 +2,7 @@ use crate::storage::{self, extend_instance, read_attester, read_capacity, read_p
 use crate::types::{Provider, RegistryError, ServiceItem};
 use soroban_sdk::{contractimpl, Address, Env, String, Vec};
 
-#[contractimpl]
+
 impl crate::Registry {
     pub fn get_provider(env: Env, provider_addr: Address) -> Result<Provider, RegistryError> {
         extend_instance(&env);
