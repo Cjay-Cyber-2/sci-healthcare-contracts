@@ -44,7 +44,7 @@ pub use types::{
 
 use storage::{
     extend_instance, has_admin, has_provider, read_admin, read_attester,
-    read_expiry_warning_window, read_provider, read_service,
+    read_capacity, read_expiry_warning_window, read_provider, read_service,
     read_verifier, remove_service as storage_remove_service, write_admin, write_attester,
     write_capacity, write_expiry_warning_window, write_provider, write_service, write_verifier,
 };
@@ -703,6 +703,8 @@ impl Registry {
 
 
 
+
+
 pub fn is_attester(env: Env, addr: Address) -> bool {
         read_attester(&env, &addr)
     }
@@ -739,12 +741,15 @@ pub fn is_attester(env: Env, addr: Address) -> bool {
     /// this is the on-chain discovery any app or auditor can use instead of
     /// trusting an indexer.
     pub fn providers_in(env: Env, country: String, start: u32, limit: u32) -> Vec<Provider> {
-        list_providers_by_country(&env, &country, start, limit)
+        storage::list_providers_by_country(&env, &country, start, limit)
     }
 
     pub fn is_verifier(env: Env, addr: Address) -> bool {
         read_verifier(&env, &addr)
     }
+
+
+
 
     /// Storage layout version, or 0 if not yet set.
     pub fn get_storage_version(env: Env) -> u32 {
